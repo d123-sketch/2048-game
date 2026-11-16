@@ -10,6 +10,12 @@ A 2048 game built in Unity.
   project.
 - Git, plus the [GitHub CLI](https://cli.github.com) (`gh`) for opening pull requests
 
+After cloning, turn on the repo's git hooks. They block accidental pushes to `main`:
+
+```bash
+git config core.hooksPath .githooks
+```
+
 Open the project from Unity Hub (**Add → Add project from disk**, then pick the repo folder). The first open
 rebuilds `Library/`, which takes a few minutes.
 

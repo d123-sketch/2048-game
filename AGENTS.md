@@ -5,6 +5,19 @@ reads it too.
 
 This is a 2048 game in Unity 6.6 (6000.6.9f1) with 2D URP. Setup is in [README.md](README.md).
 
+## One-time setup per clone
+
+Turn on the repo's git hooks:
+
+```bash
+git config core.hooksPath .githooks
+```
+
+`.githooks/pre-push` refuses any push to `main`. GitHub can't enforce branch protection on this private repo
+without a paid plan, so this hook is the guard. Check whether it's on with `git config core.hooksPath`, which
+should print `.githooks`. If it prints nothing, turn it on before your first push. Never bypass it with
+`--no-verify`.
+
 ## Branches
 
 - **Never commit to `main`.** All work happens on a branch, and `main` changes only through merged pull
