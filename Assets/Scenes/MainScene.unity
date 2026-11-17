@@ -1060,6 +1060,7 @@ Canvas:
   m_OverridePixelPerfect: 0
   m_SortingBucketNormalizedSize: 0
   m_VertexColorAlwaysGammaSpace: 0
+  m_UseReflectionProbes: 0
   m_AdditionalShaderChannelsFlag: 25
   m_UpdateRectTransformForStandalone: 0
   m_SortingLayerID: 0
@@ -1444,24 +1445,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   tilePrefab: {fileID: 6719476918334708027, guid: 13eb07f848eb5a440b129cefab554997, type: 3}
+  boardRect: {fileID: 183923880}
   tilesParent: {fileID: 579615170}
-  cells:
-  - {fileID: 1360660276}
-  - {fileID: 1691871823}
-  - {fileID: 141323041}
-  - {fileID: 1914264610}
-  - {fileID: 180623808}
-  - {fileID: 252294629}
-  - {fileID: 808239441}
-  - {fileID: 1319011227}
-  - {fileID: 1210065867}
-  - {fileID: 1501157851}
-  - {fileID: 169083356}
-  - {fileID: 2100190538}
-  - {fileID: 1593870074}
-  - {fileID: 1934169266}
-  - {fileID: 90165293}
-  - {fileID: 99507198}
 --- !u!1 &1691871822
 GameObject:
   m_ObjectHideFlags: 0
@@ -1816,7 +1801,6 @@ MonoBehaviour:
   m_ScreenCoordScaleBias: {x: 0, y: 0, z: 0, w: 0}
   m_RequiresDepthTexture: 0
   m_RequiresColorTexture: 0
-  m_Version: 2
   m_TaaSettings:
     m_Quality: 3
     m_FrameInfluence: 0.1
@@ -1824,6 +1808,7 @@ MonoBehaviour:
     m_MipBias: 0
     m_VarianceClampScale: 0.9
     m_ContrastAdaptiveSharpening: 0
+  m_Version: 2
 --- !u!1 &2099825135
 GameObject:
   m_ObjectHideFlags: 0
