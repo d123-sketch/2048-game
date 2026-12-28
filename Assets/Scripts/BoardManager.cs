@@ -30,6 +30,10 @@ public class BoardManager : MonoBehaviour
     [SerializeField] private GameObject tilePrefab;
     [SerializeField] private RectTransform boardRect;
     [SerializeField] private RectTransform tilesParent;
+    [SerializeField] private int winningTileValue = 2048;
+
+    public RectTransform BoardRect => boardRect;
+    public int WinningTileValue => winningTileValue;
 
     private void Start()
     {
@@ -57,6 +61,82 @@ public class BoardManager : MonoBehaviour
         }
 
         return boardChanged;
+    }
+
+    public bool HasWinningTile()
+    {
+        for (int x = 0; x < SIZE; x++)
+        {
+            for (int y = 0; y < SIZE; y++)
+            {
+                if (board[x, y] >= WinningTileValue)
+                {
+                    return true;
+                }
+            }
+        }
+
+        return false;
+    }
+
+    public bool HasAvailableMoves()
+    {
+        for (int x = 0; x < SIZE; x++)
+        {
+            for (int y = 0; y < SIZE; y++)
+            {
+                if (board[x, y] == 0)
+                {
+                    return true;
+                }
+
+                Vector2Int position = new Vector2Int(x, y);
+                if (HasMatchingTile(position, Vector2Int.right) ||
+                    HasMatchingTile(position, Vector2Int.up))
+                {
+                    return true;
+                }
+            }
+        }
+
+        return false;
+    }
+
+    private bool HasMatchingTile(Vector2Int position, Vector2Int direction)
+    {
+        Vector2Int adjacentPosition = position + direction;
+        if (!IsInsideBoard(adjacentPosition))
+        {
+            return false;
+        }
+
+        return board[position.x, position.y] == board[adjacentPosition.x, adjacentPosition.y];
+    }
+
+    private static bool IsInsideBoard(Vector2Int position)
+    {
+        return position.x >= 0 && position.x < SIZE &&
+            position.y >= 0 && position.y < SIZE;
+    }
+
+    public void ResetBoard()
+    {
+        for (int x = 0; x < SIZE; x++)
+        {
+            for (int y = 0; y < SIZE; y++)
+            {
+                if (tileViews[x, y] != null)
+                {
+                    Destroy(tileViews[x, y].gameObject);
+                }
+
+                tileViews[x, y] = null;
+                board[x, y] = 0;
+            }
+        }
+
+        SpawnTile();
+        SpawnTile();
     }
 
     private bool MoveLine(int line, Vector2Int direction)
