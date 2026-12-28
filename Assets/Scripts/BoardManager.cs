@@ -10,8 +10,6 @@ public class BoardManager : MonoBehaviour
     private const float CELL_SPACING = 12f;
     private const float BOARD_PADDING = 16f;
 
-    public const int WinningTileValue = 2048;
-
     private readonly struct LineMergeResult
     {
         public readonly int[] Values;
@@ -32,8 +30,10 @@ public class BoardManager : MonoBehaviour
     [SerializeField] private GameObject tilePrefab;
     [SerializeField] private RectTransform boardRect;
     [SerializeField] private RectTransform tilesParent;
+    [SerializeField] private int winningTileValue = 2048;
 
     public RectTransform BoardRect => boardRect;
+    public int WinningTileValue => winningTileValue;
 
     private void Start()
     {
