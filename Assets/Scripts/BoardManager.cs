@@ -31,6 +31,8 @@ public class BoardManager : MonoBehaviour
     [SerializeField] private RectTransform boardRect;
     [SerializeField] private RectTransform tilesParent;
 
+    public RectTransform BoardRect => boardRect;
+
     private void Start()
     {
         SpawnTile();
@@ -57,6 +59,64 @@ public class BoardManager : MonoBehaviour
         }
 
         return boardChanged;
+    }
+
+    public bool HasWinningTile()
+    {
+        for (int x = 0; x < SIZE; x++)
+        {
+            for (int y = 0; y < SIZE; y++)
+            {
+                if (board[x, y] >= 2048)
+                {
+                    return true;
+                }
+            }
+        }
+
+        return false;
+    }
+
+    public bool HasAvailableMoves()
+    {
+        for (int x = 0; x < SIZE; x++)
+        {
+            for (int y = 0; y < SIZE; y++)
+            {
+                if (board[x, y] == 0)
+                {
+                    return true;
+                }
+
+                if ((x + 1 < SIZE && board[x, y] == board[x + 1, y]) ||
+                    (y + 1 < SIZE && board[x, y] == board[x, y + 1]))
+                {
+                    return true;
+                }
+            }
+        }
+
+        return false;
+    }
+
+    public void ResetBoard()
+    {
+        for (int x = 0; x < SIZE; x++)
+        {
+            for (int y = 0; y < SIZE; y++)
+            {
+                if (tileViews[x, y] != null)
+                {
+                    Destroy(tileViews[x, y].gameObject);
+                }
+
+                tileViews[x, y] = null;
+                board[x, y] = 0;
+            }
+        }
+
+        SpawnTile();
+        SpawnTile();
     }
 
     private bool MoveLine(int line, Vector2Int direction)
