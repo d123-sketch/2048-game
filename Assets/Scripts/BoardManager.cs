@@ -10,6 +10,8 @@ public class BoardManager : MonoBehaviour
     private const float CELL_SPACING = 12f;
     private const float BOARD_PADDING = 16f;
 
+    public const int WinningTileValue = 2048;
+
     private readonly struct LineMergeResult
     {
         public readonly int[] Values;
@@ -67,7 +69,7 @@ public class BoardManager : MonoBehaviour
         {
             for (int y = 0; y < SIZE; y++)
             {
-                if (board[x, y] >= 2048)
+                if (board[x, y] >= WinningTileValue)
                 {
                     return true;
                 }

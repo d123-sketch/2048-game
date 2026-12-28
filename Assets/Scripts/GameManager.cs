@@ -71,7 +71,7 @@ public class GameManager : MonoBehaviour
     private void Start()
     {
         CreateEndGamePanel();
-        Debug.Log("2048 Game Started!");
+        Debug.Log($"{BoardManager.WinningTileValue} Game Started!");
     }
 
     private void OnRestartPerformed(InputAction.CallbackContext context)
