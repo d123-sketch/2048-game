@@ -88,8 +88,9 @@ public class BoardManager : MonoBehaviour
                     return true;
                 }
 
-                if ((x + 1 < SIZE && board[x, y] == board[x + 1, y]) ||
-                    (y + 1 < SIZE && board[x, y] == board[x, y + 1]))
+                Vector2Int position = new Vector2Int(x, y);
+                if (HasMatchingTile(position, Vector2Int.right) ||
+                    HasMatchingTile(position, Vector2Int.up))
                 {
                     return true;
                 }
@@ -97,6 +98,23 @@ public class BoardManager : MonoBehaviour
         }
 
         return false;
+    }
+
+    private bool HasMatchingTile(Vector2Int position, Vector2Int direction)
+    {
+        Vector2Int adjacentPosition = position + direction;
+        if (!IsInsideBoard(adjacentPosition))
+        {
+            return false;
+        }
+
+        return board[position.x, position.y] == board[adjacentPosition.x, adjacentPosition.y];
+    }
+
+    private static bool IsInsideBoard(Vector2Int position)
+    {
+        return position.x >= 0 && position.x < SIZE &&
+            position.y >= 0 && position.y < SIZE;
     }
 
     public void ResetBoard()

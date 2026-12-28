@@ -18,6 +18,7 @@ public class GameManager : MonoBehaviour
 
     private BoardManager boardManager;
     private InputAction moveAction;
+    private InputAction restartAction;
     private RectTransform endGamePanel;
     private TMP_Text endGameText;
     private bool moveInputActive;
@@ -36,11 +37,12 @@ public class GameManager : MonoBehaviour
         }
 
         moveAction = inputActions.FindAction("Player/Move", throwIfNotFound: true);
+        restartAction = inputActions.FindAction("Player/Restart", throwIfNotFound: true);
     }
 
     private void OnEnable()
     {
-        if (moveAction == null)
+        if (moveAction == null || restartAction == null)
         {
             return;
         }
@@ -48,11 +50,13 @@ public class GameManager : MonoBehaviour
         moveAction.performed += OnMovePerformed;
         moveAction.canceled += OnMoveCanceled;
         moveAction.Enable();
+        restartAction.performed += OnRestartPerformed;
+        restartAction.Enable();
     }
 
     private void OnDisable()
     {
-        if (moveAction == null)
+        if (moveAction == null || restartAction == null)
         {
             return;
         }
@@ -60,6 +64,8 @@ public class GameManager : MonoBehaviour
         moveAction.performed -= OnMovePerformed;
         moveAction.canceled -= OnMoveCanceled;
         moveAction.Disable();
+        restartAction.performed -= OnRestartPerformed;
+        restartAction.Disable();
     }
 
     private void Start()
@@ -68,10 +74,9 @@ public class GameManager : MonoBehaviour
         Debug.Log("2048 Game Started!");
     }
 
-    private void Update()
+    private void OnRestartPerformed(InputAction.CallbackContext context)
     {
-        if (State != GameState.Playing && Keyboard.current != null &&
-            Keyboard.current.rKey.wasPressedThisFrame)
+        if (State != GameState.Playing)
         {
             RestartGame();
         }
